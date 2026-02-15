@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnShitting your day</title>
+
+<style>
+/* =========================
+   UnShitting your day — Refined Build
+   ========================= */
+
+:root{
+  --bg1:#fff3f7;
+  --bg2:#fff8ef;
+  --ink:#2c2533;
+  --muted:rgba(44,37,51,.65);
+  --glass:rgba(255,255,255,.65);
+  --stroke:rgba(255,255,255,.7);
+  --shadow:0 25px 70px rgba(20,15,25,.15);
+  --accent:#ff4fa2;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 700px at 20% 20%, rgba(255,79,162,.18), transparent 60%),
+    radial-gradient(900px 700px at 80% 30%, rgba(178,140,255,.15), transparent 60%),
+    linear-gradient(140deg,var(--bg1),var(--bg2));
+  display:grid;
+  place-items:center;
+  padding:20px;
+  overflow-x:hidden;
+}
+
+/* Floating soft shapes */
+.orb{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), rgba(255,79,162,.18));
+  filter:blur(2px);
+  opacity:.6;
+  animation:float 12s ease-in-out infinite;
+}
+.o1{top:-80px;left:-80px;}
+.o2{bottom:-120px;right:-80px;animation-duration:16s;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+.card{
+  width:min(720px,100%);
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:28px;
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  padding:34px 26px;
+  position:relative;
+  overflow:hidden;
+  transition:.4s ease;
+}
+
+h1{
+  margin:0 0 14px;
+  font-size:clamp(26px,4vw,40px);
+  line-height:1.1;
+}
+
+.lede{
+  color:var(--muted);
+  font-size:clamp(15px,2vw,18px);
+  margin-bottom:24px;
+}
+
+button{
+  cursor:pointer;
+  border:none;
+  font-weight:600;
+  border-radius:999px;
+  padding:14px 18px;
+  transition:.2s ease;
+}
+
+.primary{
+  width:100%;
+  background:linear-gradient(135deg, rgba(255,79,162,.25), rgba(178,140,255,.2));
+}
+
+.primary:hover{transform:translateY(-2px);}
+.primary:active{transform:scale(.98);}
+
+.grid{
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
+
+@media(min-width:520px){
+  .grid{grid-template-columns:1fr 1fr;}
+}
+
+.pill{
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--stroke);
+  text-align:left;
+  padding:14px;
+  border-radius:18px;
+}
+
+.pill:hover{transform:translateY(-1px);}
+.pill:active{transform:scale(.97);}
+
+.panel{
+  margin-top:18px;
+  padding:16px;
+  border-radius:18px;
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--stroke);
+  opacity:0;
+  transform:translateY(6px);
+  transition:.3s ease;
+}
+
+.panel.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.reveal{
+  margin-top:18px;
+  padding:18px;
+  border-radius:20px;
+  background:linear-gradient(135deg, rgba(255,79,162,.2), rgba(178,140,255,.15));
+  text-align:center;
+  opacity:0;
+  transform:translateY(6px);
+  transition:.4s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="card">
+
+  <h1 id="title">Heres a little something to make yesterday be less shit.</h1>
+  <p class="lede">
+    Im not there rn so thought this would put a smile on your face
+  </p>
+
+  <button class="primary" id="enterBtn">Mandatory button to make the code look boujee</button>
+
+  <div id="supportSection" class="hidden">
+
+    <div class="grid">
+      <button class="pill" data-type="reassurance">Reassurance</button>
+      <button class="pill" data-type="MyTry">MyTry</button>
+      <button class="pill" data-type="Jokes">Jokes</button>
+      <button class="pill" data-type="overthinking">Overthinking</button>
+    </div>
+
+    <div id="panel" class="panel"></div>
+
+    <div id="finalReveal" class="reveal">
+      <strong>You got this shit. I am in your corner as much as I can be</strong><br>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const enterBtn = document.getElementById("enterBtn");
+const supportSection = document.getElementById("supportSection");
+const panel = document.getElementById("panel");
+const reveal = document.getElementById("finalReveal");
+const pills = document.querySelectorAll(".pill");
+
+let clickCount = 0;
+const used = new Set();
+
+/* ✏️ EDIT THESE */
+const messages = {
+  reassurance: "Since I first layed eyes on you I have literally been in awe of you, you are genuinely one of the best people I have met in such a long time I aint going anywhere and I will do anything but hurt you. At the end of the day I have such strong feelings for you and will do anything in my power to see that amazing smile of yours. I hope this makes you a little bit happier",
+  MyTry: "I had to put it as one word for the settings to work. This is my try and making you smile after a really fucking long day. I was gunna do a bunch of dumb jokes but they deserve their own section - so here is just a waffle to you. If you couldnt tell btw I am loving coding again so I am taking any oppurtinity to write code, I take the template I made ages ago, or AI made it I have no clue but then I adapt it based on what is needed- OMG I KNOW WHAT WILL MAKE YOU FEEL BETTER. The official rubix cube instruction manual I FOUND IT - my helping is shit yes BUT THIS IS A FULL STEP BY STEP MANUAL THAT EXPLAINS IT ALL!",
+  Jokes: "Ok ARE YOU READY! Why should you never fight a dinosaur? Youll get jurasskicked! ---- Why did the scarecrow win an award? He was outstanding in his field --- What do you call a sleeping bull? A bulldozer! ---- I HAD THIS ONE RECENTLY ON A PENGUIN BAR AND I THINK ITS YOUR CUP OF TEA id go as far as to say its a tetleys level joke are you ready! What do you call a fish wearing a bow tie? SoFISHticated!!! God if that doesnt cure depression idk what will",
+  overthinking: "Shit is hard. Obviously. A normal person dealing with half your shit would struggle, but youre motherfucking courtney the strongest bitch I have ever met. IDK if this helps with overthinking but lets split your issues hand some off to me. We are unfortuantely for you a team now and you solidified that when you helped me as much as you did. So all I am doing here is returning the favour in any way I know and this is one of them. I aint going nowhere. I will do anything you need just fucking name it."
+};
+
+enterBtn.addEventListener("click", () => {
+  enterBtn.style.opacity = "0";
+  setTimeout(() => {
+    enterBtn.remove();
+    supportSection.classList.remove("hidden");
+  }, 300);
+});
+
+pills.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const type = btn.dataset.type;
+    panel.textContent = messages[type];
+    panel.classList.add("show");
+
+    if (!used.has(type)) {
+      used.add(type);
+      clickCount++;
+    }
+
+    if (clickCount >= 3) {
+      reveal.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
